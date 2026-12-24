@@ -1,0 +1,40 @@
+/* The page with the 2024/2025 projects. Loaded after site.css and colour.css. */
+.earlier { padding: clamp(110px, 11vw, 190px) var(--m) clamp(28px, 4vw, 56px); }
+.earlier-head { display: grid; grid-template-columns: minmax(0, 1fr) clamp(240px, 27vw, 480px); align-items: center; gap: 24px clamp(24px, 4vw, 70px); --tint: #ffdc4a; }
+.earlier h1 { font-size: clamp(56px, 7.5vw, 138px); line-height: .9; letter-spacing: -.06em; font-weight: 540; margin-left: -.05em; max-width: none; }
+.earlier-head p { max-width: 25em; margin: clamp(22px, 2.2vw, 36px) 0 26px; font-size: clamp(18px, 1.55vw, 24px); line-height: 1.36; letter-spacing: -.018em; text-wrap: pretty; }
+.earlier section { padding-top: clamp(70px, 9vw, 150px); scroll-margin-top: 0; }
+.earlier h2 { position: relative; z-index: 4; font-size: clamp(34px, 3.7vw, 66px); line-height: 1; letter-spacing: -.05em; margin-bottom: clamp(22px, 2.4vw, 40px); }
+
+/* Two large films, then three, then the reels */
+.shelf { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(34px, 4vw, 64px) clamp(14px, 1.7vw, 28px); }
+.old { grid-column: span 2; }
+.shelf:not(.reels) .old:nth-child(-n+2) { grid-column: span 3; }
+.old .frame { display: block; }
+.old .frame > .go, .old .frame.tall > .go { inset: auto auto clamp(12px, 1.3vw, 22px) clamp(12px, 1.3vw, 22px); margin: 0; width: clamp(54px, 4.6vw, 78px); } /* in the corner, off the faces */
+.old .cap p { line-height: 1.32; }
+.old .cap .time { display: inline; margin: 0 0 0 .35em; }
+.old .cap .what { display: block; margin: 1px 0 0; }
+
+.earlier-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px 40px; padding-top: clamp(90px, 12vw, 200px); }
+.earlier-foot p { display: flex; gap: 1.6em; letter-spacing: -.012em; }
+.big-mail { font-size: clamp(24px, 3.7vw, 66px); font-weight: 520; letter-spacing: -.05em; line-height: 1.1; text-decoration-thickness: .055em; text-underline-offset: .14em; }
+
+/* The player: the cover grows out of its place, then YouTube's own player starts */
+.theatre .screen { position: absolute; background: #000; border-radius: 12px; overflow: hidden; transform-origin: 0 0; }
+.theatre .screen > * { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
+.theatre .shut { position: absolute; right: max(14px, env(safe-area-inset-right)); top: max(14px, env(safe-area-inset-top)); width: 48px; height: 48px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: #2a2a2d; color: #fff; cursor: pointer; }
+.theatre .shut:hover { background: #3c3c40; }
+.theatre .shut svg { width: 24px; }
+
+@media (max-width: 860px) {
+  .earlier-head { grid-template-columns: 1fr; }
+  .earlier-head .spot { order: -1; width: min(58vw, 300px); margin-left: auto; margin-bottom: -4vw; }
+  .earlier h1 { font-size: clamp(52px, 15.4vw, 118px); }
+  .shelf { gap: 34px 14px; }
+  .shelf .old, .shelf:not(.reels) .old:nth-child(-n+2) { grid-column: 1 / -1; }
+  .shelf.reels { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--m); margin: 0 calc(var(--m) * -1); padding: 0 var(--m) 6px; scrollbar-width: none; } /* swipe */
+  .shelf.reels .old { flex: 0 0 min(66vw, 320px); scroll-snap-align: start; }
+  .old .frame > .go, .old .frame.tall > .go { width: 54px; }
+  .old .cap .time { font-size: inherit; }
+}

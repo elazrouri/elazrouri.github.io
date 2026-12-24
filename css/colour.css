@@ -1,0 +1,88 @@
+/* The colourful version: white page, black type, and all the colour in the 3D shapes and the small pills. Loaded after site.css. */
+.colour { --lime: #b9f43a; --sky: #5fd2ff; --pink: #ffb0df; --tint: var(--sky); --soft: #565a66; --idle: #d9dbe1; }
+.three { position: fixed; z-index: 3; left: 0; top: 0; width: 100vw; height: 100vh; height: 100lvh; pointer-events: none; }
+.gl .scene .flat { visibility: hidden; }
+.gl .lens { background: none; }
+
+/* Type and buttons stay above the shapes */
+.colour .name, .colour .cap, .colour .tool-text, .colour .tools h2 { position: relative; z-index: 4; }
+.colour .bar.past { background: none; }
+.colour .bar.past .bar-logo { background: #fff; padding: 12px 18px; margin-left: -18px; border-radius: 99px; }
+
+@media (min-width: 861px) { .colour h1 { max-width: 10em; } }
+
+/* Pills: flat colours, black type */
+.colour .bar nav { gap: 6px; }
+.colour .bar nav a { padding: 9px 17px 10px; border-radius: 99px; color: #000; line-height: 1.2; transition: transform .5s var(--snap); }
+.colour .bar nav a:nth-child(1) { background: var(--sky); }
+.colour .bar nav a:nth-child(2) { background: var(--pink); }
+.colour .bar nav a:hover { color: #000; transform: scale(1.05); }
+.colour .pill { background: var(--tint); color: #000; }
+.colour .pill:hover { background: var(--tint); transform: scale(1.035); }
+.colour .pill:active { transform: scale(.98); }
+.colour .pill.quiet, .colour .pill.quiet:hover { background: #eef0f4; color: #000; }
+.colour .pill:has(i) { padding: 0; background: none; gap: 0; }
+.colour .pill:has(i) span { display: flex; align-items: center; height: 48px; padding: 0 22px 1px; border-radius: 99px; background: var(--lime); }
+.colour .pill i { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--sky); transition: transform .6s var(--snap); }
+.colour .pill:hover i { transform: translateX(5px); }
+.colour .pill svg { width: 24px; fill: none; stroke: #000; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* One colour for each film: its line and its button */
+.colour .older { --tint: #ffdc4a; }
+.colour .best { --tint: #ffdc4a; --lineon: #ffb300; }
+.colour .client:nth-child(2) { --tint: #5fd2ff; --lineon: #0a5cff; }
+.colour .client:nth-child(1) { --tint: #5fe08f; --lineon: #00b84d; }
+.colour .client:nth-child(4) { --tint: #ff9a4d; --lineon: #ff6a1a; }
+.colour .client:nth-child(5) { --tint: #ffb0df; --lineon: #ff3d9a; }
+.colour .client:nth-child(3) { --tint: #c3adff; --lineon: #7a4dff; }
+.colour .tools { --tint: #ffdc4a; --lineon: #000; }
+.colour .line:not(.on-dark) .done { stroke: var(--lineon, var(--blue)); }
+.colour .line:not(.on-dark) .dot { border-color: var(--lineon, var(--blue)); }
+.colour .reel-row { --tint: #b9f43a; }
+
+/* Film titles: name and words on the left, its 3D scene on the right */
+.colour .client { padding-top: clamp(90px, 12vw, 190px); }
+.colour .client header { grid-template-columns: minmax(0, 1fr) clamp(240px, 27vw, 480px); align-items: end; gap: 24px clamp(24px, 4vw, 70px); margin-bottom: clamp(26px, 3vw, 46px); }
+.colour .client header p { max-width: 25em; margin-top: clamp(22px, 2.2vw, 36px); }
+.colour .spot { aspect-ratio: 1; }
+.colour .spot.small { width: min(100%, 300px); margin: 0 0 26px; aspect-ratio: 1.25; }
+.colour .tools-head { display: grid; grid-template-columns: minmax(0, 1fr) clamp(240px, 27vw, 480px); align-items: center; gap: 24px clamp(24px, 4vw, 70px); }
+.colour .tools-head h2 { font-size: clamp(42px, 6.3vw, 116px); line-height: .97; letter-spacing: -.053em; }
+
+/* The ending: shapes over the headline and in front of it, one large email button under it */
+.colour .end { z-index: 2; height: auto; }
+.colour .end-stage { position: relative; height: max(100svh, 640px); }
+.colour .blue { display: flex; flex-direction: column; align-items: center; background: none; color: #000; clip-path: none !important; padding: clamp(84px, 11vh, 130px) var(--m) clamp(22px, 4vh, 40px); text-align: center; }
+.colour .string { display: none; }
+.colour .blue .spot.last { order: 1; flex: 1 1 0; min-height: 0; width: 100%; max-width: 1560px; aspect-ratio: auto; margin-bottom: -2.2vw; pointer-events: none; }
+.colour .blue h2 { order: 2; position: static; margin: 0; max-width: none; font-size: clamp(56px, 8.5vw, 176px); line-height: .95; white-space: nowrap; }
+.colour .disc { order: 3; position: static; display: flex; width: auto; height: auto; aspect-ratio: auto; margin-top: clamp(24px, 4vh, 44px); padding: 0; border-radius: 99px; background: none; color: #000; scale: 1 !important; font-size: clamp(24px, 2.3vw, 38px); font-weight: 540; letter-spacing: -.04em; }
+.colour .disc span { width: auto; display: flex; align-items: center; height: 2.5em; padding: 0 1.15em .06em; border-radius: 99px; background: var(--lime); }
+.colour .disc i { display: grid; place-items: center; width: 2.5em; height: 2.5em; border-radius: 50%; background: var(--sky); transition: transform .6s var(--snap); }
+.colour .disc:hover i { transform: translateX(5px); }
+.colour .disc svg { width: 1.25em; fill: none; stroke: #000; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.colour .mail { order: 4; position: static; margin-top: clamp(16px, 2.4vh, 26px); font-size: clamp(18px, 1.4vw, 24px); }
+.colour .foot { order: 5; position: static; justify-content: center; gap: 1.6em; margin: clamp(24px, 5vh, 56px) 0 0; }
+.colour .disc:focus-visible, .colour :focus-visible { outline-color: #000; }
+.colour .theatre :focus-visible { outline-color: #fff; }
+
+@media (max-width: 860px) {
+  .colour .client header { grid-template-columns: 1fr; }
+  .colour .client header .spot { order: -1; width: min(58vw, 300px); margin-left: auto; margin-bottom: -7vw; }
+  .colour .blue h2 { font-size: clamp(44px, 14.4vw, 110px); white-space: normal; max-width: 6em; }
+  .colour .blue .spot.last { max-height: 105vw; margin-top: auto; margin-bottom: -3vw; }
+  .colour .tools-head { grid-template-columns: 1fr; }
+  .colour .tools-head .spot { order: -1; width: min(58vw, 300px); margin-left: auto; }
+}
+@media (max-width: 400px) { .colour .bar.past .bar-logo { padding: 12px 10px; margin-left: -10px; } .colour .bar-logo img { width: 76px; } .colour .bar nav { gap: 5px; } .colour .bar nav a { padding: 8px 14px 9px; } }
+
+/* Play buttons take the colour of their film */
+.colour .go { background: var(--tint); color: #000; }
+.colour .lens > .go { background: var(--lime); }
+
+/* The 2024/2025 button: its shapes sit on top of it, in the middle */
+.colour .client.older header { align-items: center; gap: 0; margin-bottom: clamp(26px, 2.6vw, 42px); }
+.colour .client.older header p { margin-top: 10px; max-width: none; }
+.colour .client.older header .spot { order: -1; width: clamp(150px, 15vw, 260px); margin: 0 auto clamp(6px, 1vw, 16px); }
+.colour .client.older .name { padding: 0; }
+.colour .older > .pill:hover { transform: scale(1.02); }
